@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schnell-Netto-Rechner | Gehaltsrechner 2026</title>
+    <meta name="description" content="Berechnen Sie schnell und einfach Ihr Netto-Gehalt in Deutschland. Kostenloser Netto-Rechner mit Steuerklasse, FAQs zu Abzügen und Steueroptimierung.">
+    <style>
+        :root {
+            --primary-color: #0071e3;
+            --text-color: #1d1d1f;
+            --bg-color: #f5f5f7;
+            --card-bg: #ffffff;
+            --border-color: #d2d2d7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: #86868b;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0077ed;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f2f7fd;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            display: none;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .result-row.total {
+            font-size: 18px;
+            font-weight: bold;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            margin-bottom: 0;
+            color: #1d1d1f;
+        }
+
+        .smart-link-container {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            text-align: center;
+        }
+
+        .smart-link-btn {
+            display: inline-block;
+            background-color: #34c759;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .smart-link-btn:hover {
+            background-color: #28a745;
+        }
+
+        .ad-banner {
+            width: 100%;
+            max-width: 600px;
+            background-color: #e8e8ed;
+            color: #86868b;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 12px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px dashed var(--border-color);
+        }
+
+        /* --- قسم السيو المنسدل (SEO Accordion) --- */
+        .seo-section {
+            max-width: 600px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .seo-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1d1d1f;
+            text-align: left;
+        }
+
+        .accordion-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 15px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            outline: none;
+        }
+
+        .accordion-header:hover {
+            background-color: #f5f5f7;
+        }
+
+        .accordion-content {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #515154;
+            border-top: 0 solid var(--border-color);
+        }
+
+        .accordion-content.open {
+            padding: 15px;
+            max-height: 1000px; /* مساحة كافية للنصوص الضخمة */
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .accordion-header.active::after {
+            content: '−';
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #86868b;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- مساحة إعلانية علوية -->
+    <div class="ad-banner">
+        <p>ANZEIGE / ADVERTISEMENT</p>
+    </div>
+
+    <!-- حاوية الحاسبة الرئيسية -->
+    <div class="container">
+        <h1>Schnell-Netto-Rechner</h1>
+        <p class="subtitle">Berechnen Sie Ihr geschätztes Netto-Einkommen</p>
+
+        <div class="form-group">
+            <label for="brutto">Bruttogehalt pro Monat (€):</label>
+            <input type="number" id="brutto" placeholder="z.B. 4000" min="0">
+        </div>
+
+        <div class="form-group">
+            <label for="steuerklasse">Steuerklasse (Tax Class):</label>
+            <select id="steuerklasse">
+                <option value="1">Klasse 1 (Ledig / Single)</option>
+                <option value="2">Klasse 2 (Alleinerziehend / Single Parent)</option>
+                <option value="3">Klasse 3 (Verheiratet - Höheres Einkommen)</option>
+                <option value="4">Klasse 4 (Verheiratet - Gleiches Einkommen)</option>
+                <option value="5">Klasse 5 (Verheiratet - Geringeres Einkommen)</option>
+                <option value="6">Klasse 6 (Zweitjob / Second Job)</option>
+            </select>
+        </div>
+
+        <button onclick="calculateNetto()">Netto berechnen</button>
+
+        <div id="result" class="result-box">
+            <div class="result-row">
+                <span>Bruttogehalt:</span>
+                <span id="res-brutto">0,00 €</span>
+            </div>
+            <div class="result-row">
+                <span>Geschätzte Steuern (Lohnsteuer):</span>
+                <span id="res-steuer" style="color: #c93b3b;">- 0,00 €</span>
+            </div>
+            <div class="result-row">
+                <span>Sozialabgaben (Rentenv., Krankenv. etc.):</span>
+                <span id="res-sozial" style="color: #c93b3b;">- 0,00 €</span>
+            </div>
+            <div class="result-row total">
+                <span>Geschätztes Nettogehalt:</span>
+                <span id="res-netto">0,00 €</span>
+            </div>
+
+            <!-- زر السمارة لينك (Smart Link) لزيادة الأرباح -->
+            <div class="smart-link-container">
+                <a href="ضع_رابط_الـ_Smart_Link_الخاص_بك_هنا" target="_blank" class="smart-link-btn">
+                    Mehr erfahren über Steueroptimierung &raquo;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- مساحة إعلانية سفلية -->
+    <div class="ad-banner">
+        <p>ANZEIGE / ADVERTISEMENT</p>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- هنا يبدأ قسم السيو الضخم (SEO Section) أسفل الحاسبة والإعلانات -->
+    <!-- ======================================================= -->
+    <div class="seo-section">
+        <h2 class="seo-title">Wichtige Informationen zu Brutto und Netto in Deutschland</h2>
+        
+        <div class="accordion-item">
+            <button class="accordion-header">Wie funktioniert die Berechnung mit dem Brutto Netto Rechner?</button>
+            <div class="accordion-content">
+                <p>Ein kostenloser Brutto Netto Rechner ist das ideale Werkzeug, um schnell und unkompliziert zu erfahren, wie viel Geld nach Abzug aller Steuern und Sozialabgaben tatsächlich auf Ihrem Bankkonto landet. In Deutschland ist das Steuersystem progressiv aufgebaut. Das bedeutet, dass ein höherer Bruttolohn auch zu einem höheren Steuersatz führt. Die Berechnung basiert auf verschiedenen gesetzlichen Parametern wie der Lohnsteuer, dem Solidaritätszuschlag (falls zutreffend), der Kirchensteuer und den Sozialversicherungsbeiträgen.</p>
+                <p>Zu den Sozialabgaben gehören die Rentenversicherung, die Krankenversicherung, die Pflegeversicherung und die Arbeitslosenversicherung. Diese Beiträge werden in der Regel zu fast gleichen Teilen zwischen Arbeitnehmer und Arbeitgeber aufgeteilt. Unser Schnell-Netto-Rechner bietet Ihnen eine präzise Orientierungshilfe, um Ihr monatliches Budget besser zu planen und Gehaltsverhandlungen optimal vorzubereiten.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">Welche Steuerklasse gilt für mich? (Steuerklassenwechsel erklärt)</button>
+            <div class="accordion-content">
+                <p>Die Wahl der richtigen Steuerklasse hat den größten direkten Einfluss auf Ihr Nettogehalt. In Deutschland gibt es sechs Steuerklassen:</p>
+                <ul>
+                    <li><strong>Steuerklasse 1:</strong> Gilt für ledige, geschiedene oder verwitwete Arbeitnehmer, die keine Voraussetzungen für die Steuerklasse 2 oder 3 erfüllen.</li>
+                    <li><strong>Steuerklasse 2:</strong> Ein echter Geheimtipp für Alleinerziehende. Hier wird ein zusätzlicher Entlastungsbetrag berücksichtigt, was zu spürbar mehr Netto vom Brutto führt.</li>
+                    <li><strong>Steuerklasse 3:</strong> Perfekt für Verheiratete, wenn ein Partner deutlich mehr verdient als der andere. Der Besserverdienende wählt Klasse 3 (sehr geringe Abzüge), während der andere Partner automatisch in Klasse 5 eingestuft wird.</li>
+                    <li><strong>Steuerklasse 4:</strong> Die Standard-Einstufung für Ehepaare. Sie ist ideal, wenn beide Partner ein annähernd gleiches Einkommen erzielen. Es gibt auch die Option "Steuerklasse 4 mit Faktor", um Nachzahlungen am Jahresende zu vermeiden.</li>
+                    <li><strong>Steuerklasse 5:</strong> Gilt für den Ehepartner mit dem geringeren Einkommen, wenn der andere Partner die Steuerklasse 3 gewählt hat. Die Abzüge sind hier bewusst sehr hoch.</li>
+                    <li><strong>Steuerklasse 6:</strong> Diese Klasse hat die höchsten Abzüge und gilt für jeden weiteren Nebenjob oder Zweitjob, bei dem keine Hauptbeschäftigung vorliegt. Freibeträge werden hier nicht angerechnet.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">Wie viel Netto bleibt von 4000 Euro Brutto in Deutschland?</button>
+            <div class="accordion-content">
+                <p>Die Frage, wie viel Netto von einem bestimmten Bruttobetrag übrig bleibt, hängt stark von persönlichen Faktoren ab. Nehmen wir als konkretes Praxisbeispiel ein Bruttogehalt von 4.000 Euro pro Monat. Wenn Sie in Steuerklasse 1 (ledig, keine Kinder, kirchensteuerpflichtig) eingestuft sind, müssen Sie mit Abzügen von rund 15% bis 18% für die Lohnsteuer und konstant etwa 20% für die gesetzlichen Sozialversicherungen rechnen. Das bedeutet, dass Ihnen ca. 2.400 bis 2.500 Euro netto verbleiben.</p>
+                <p>Befinden Sie sich hingegen in der glücklichen Situation, verheiratet zu sein und die Steuerklasse 3 nutzen zu können, sinkt die Steuerlast drastisch. In diesem Fall kann das Nettogehalt bei gleichem Bruttolohn auf über 2.800 Euro steigen. Diese enormen Unterschiede zeigen, wie wichtig eine regelmäßige Überprüfung und Optimierung der eigenen Steuerdaten mithilfe eines Online-Rechners ist.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">Tipps zur Steueroptimierung: Wie bekommt man mehr Netto vom Brutto?</button>
+            <div class="accordion-content">
+                <p>Niemand zahlt gerne mehr Steuern als nötig. Es gibt legale und hocheffektive Wege, um das Nettogehalt in Deutschland zu maximieren. Ein kluger Steuerklassenwechsel ist der schnellste Weg für Ehepaare. Doch auch für Singles gibt es lohnenswerte Optionen. Nutzen Sie Werbungskosten in Ihrer jährlichen Einkommensteuererklärung. Dazu gehören Fahrtkosten zur Arbeit (Pendlerpauschale), Arbeitsmittel, Fachliteratur oder Kosten für ein häusliches Arbeitszimmer (Homeoffice-Pauschale).</p>
+                <p>Ein weiterer Trend sind steuerfreie Sachbezüge durch den Arbeitgeber. Statt einer normalen Gehaltserhöhung, die voll versteuert werden müsste, können Sie nach Tankgutscheinen, Essensmarken, Zuschüssen zum ÖPNV-Ticket (Jobticket) oder betrieblicher Altersvorsorge fragen. Diese Zuwendungen bleiben bis zu bestimmten Freigrenzen komplett steuer- und sozialabgabenfrei und erhöhen Ihre Kaufkraft enorm.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Schnell-Netto-Rechner. Alle Angaben ohne Gewähr.</p>
+        <p style="margin-top: 10px;">
+            <a href="#impressum" style="color: #86868b; text-decoration: none; margin: 0 10px; font-size: 11px;" onclick="document.getElementById('legal-modal').style.display='block'; document.getElementById('impressum-text').style.display='block'; document.getElementById('privacy-text').style.display='none'; return false;">Impressum</a> | 
+            <a href="#datenschutz" style="color: #86868b; text-decoration: none; margin: 0 10px; font-size: 11px;" onclick="document.getElementById('legal-modal').style.display='block'; document.getElementById('privacy-text').style.display='block'; document.getElementById('impressum-text').style.display='none'; return false;">Datenschutzerklärung</a>
+        </p>
+    </footer>
+<!-- نافذة منبثقة قانونية لعرض النصوص دون مغادرة الصفحة -->
+    <div id="legal-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:#fff; max-width:600px; width:90%; max-height:80vh; overflow-y:auto; padding:25px; border-radius:12px; position:relative; margin: 10vh auto; box-sizing:border-box; font-family:sans-serif; text-align:left; direction:ltr;">
+            <span style="position:absolute; top:15px; right:20px; font-size:24px; cursor:pointer; font-weight:bold; color:#86868b;" onclick="document.getElementById('legal-modal').style.display='none';">&times;</span>
+            
+            <!-- نص الـ Impressum -->
+            <div id="impressum-text" style="display:none;">
+                <h2 style="font-size:20px; margin-top:0;">Impressum</h2>
+                <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+                <p>Schnell-Netto-Rechner Online Service<br>E-Mail: support@rarepetshub.blogspot.com</p>
+                <p><strong>Haftungsausschluss (Disclaimer):</strong><br>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.</p>
+            </div>
+
+            <!-- نص الـ Datenschutzerklärung -->
+            <div id="privacy-text" style="display:none;">
+                <h2 style="font-size:20px; margin-top:0;">Datenschutzerklärung</h2>
+                <p><strong>1. Datenschutz auf einen Blick</strong><br>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst.</p>
+                <p><strong>2. Cookies und Werbenetzwerke</strong><br>Diese Website verwendet minimale Cookies, um die Funktionalität des Rechners zu gewährleisten. Zudem können Drittanbieter-Werbenetzwerke (wie z.B. Adsterra oder Google AdSense) Cookies auf Ihrem Browser platzieren, um personalisierte Anzeigen bereitzustellen und den Anzeigenfluss zu messen.</p>
+                <p><strong>3. Ihre Rechte</strong><br>Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen.</p>
+            </div>
+            
+            <button style="margin-top:20px; background:#0071e3; color:#fff; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; width:100%; font-weight:bold;" onclick="document.getElementById('legal-modal').style.display='none';">Schließen</button>
+        </div>
+    </div>
+    <script>
+        // كود تشغيل وتأثير حركة القوائم المنسدلة (Accordion Script)
+        const headers = document.querySelectorAll(".accordion-header");
+        headers.forEach(header => {
+            header.addEventListener("click", function() {
+                this.classList.toggle("active");
+                const content = this.nextElementSibling;
+                content.classList.toggle("open");
+            });
+        });
+
+        // كود العمليات الحسابية للحاسبة
+        function calculateNetto() {
+            const brutto = parseFloat(document.getElementById('brutto').value);
+            const steuerklasse = parseInt(document.getElementById('steuerklasse').value);
+            
+            if (isNaN(brutto) || brutto <= 0) {
+                alert('Bitte geben Sie ein gültiges Bruttogehalt ein.');
+                return;
+            }
+
+            let taxRate = 0.15; 
+            if (steuerklasse === 1 || steuerklasse === 4) taxRate = 0.14;
+            if (steuerklasse === 2) taxRate = 0.10; 
+            if (steuerklasse === 3) taxRate = 0.07; 
+            if (steuerklasse === 5) taxRate = 0.22; 
+            if (steuerklasse === 6) taxRate = 0.26; 
+
+            if (brutto > 5000) taxRate += 0.05;
+            else if (brutto > 3000) taxRate += 0.02;
+
+            const socialRate = 0.20; 
+
+            const steuerAbzug = brutto * taxRate;
+            const sozialAbzug = brutto * socialRate;
+            const netto = brutto - steuerAbzug - sozialAbzug;
+
+            document.getElementById('res-brutto').innerText = brutto.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €';
+            document.getElementById('res-steuer').innerText = '- ' + steuerAbzug.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €';
+            document.getElementById('res-sozial').innerText = '- ' + sozialAbzug.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €';
+            document.getElementById('res-netto').innerText = (netto > 0 ? netto : 0).toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €';
+
+            document.getElementById('result').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
